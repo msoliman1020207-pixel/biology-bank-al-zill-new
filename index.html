@@ -622,6 +622,168 @@ body.gate-locked #accessGate { display: flex; }
  }
 }
 </style>
+
+<style id="zillMobileHudCss">
+/* ZILL MOBILE SLIM COLLAPSIBLE HUD v1.0 */
+.zill-hud-mini {
+ display: none;
+}
+.quiz-choice-btn, .btn, .t-tab, .tab-btn, .lesson-tab-btn {
+ touch-action: manipulation;
+}
+@media (max-width: 768px) {
+ .app-shell {
+  padding: 8px 8px 20px;
+ }
+ .q-card {
+  scroll-margin-top: 60px;
+ }
+ .quiz-hud {
+  top: 0 !important;
+  padding: 6px 8px !important;
+  margin-bottom: 10px !important;
+  border-radius: 0 0 11px 11px !important;
+  border-top: none !important;
+  border-width: 1.5px !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16) !important;
+  max-height: 76vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+ }
+ .zill-hud-mini {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  direction: rtl;
+  position: relative;
+  padding: 1px 0 3px;
+  min-height: 36px;
+ }
+ .zill-mini-info {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+ }
+ .zill-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  font-size: 9.2pt;
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+ }
+ .zill-mini-time {
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+ }
+ .zill-mini-time.danger {
+  background: #dc2626;
+  color: #fff;
+  border-color: #b91c1c;
+ }
+ .zill-mini-prog {
+  background: #1b365d;
+  color: #fff;
+  border: 1px solid #0f172a;
+ }
+ .zill-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+ }
+ .zill-mini-btn {
+  font-family: inherit;
+  font-size: 9pt;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+ }
+ .zill-mini-submit {
+  background: #15803d;
+  color: #fff;
+ }
+ .zill-mini-toggle {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1.5px solid #0f766e;
+ }
+ .zill-mini-track {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -6px;
+  height: 3px;
+  background: #e2e8f0;
+  overflow: hidden;
+  pointer-events: none;
+ }
+ .zill-mini-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0f766e, #10b981, #f59e0b);
+  transition: width 0.25s ease;
+ }
+ .quiz-hud.hud-collapsed {
+  padding: 4px 8px 6px !important;
+  overflow: hidden !important;
+  max-height: 52px !important;
+ }
+ .quiz-hud.hud-collapsed > :not(.zill-hud-mini) {
+  display: none !important;
+ }
+ .quiz-hud:not(.hud-collapsed) .zill-hud-mini {
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 6px;
+  margin-bottom: 7px;
+ }
+ .quiz-hud:not(.hud-collapsed) .zill-mini-track {
+  display: none;
+ }
+ .quiz-hud .hud-top-row {
+  gap: 6px;
+  margin-bottom: 6px;
+ }
+ .quiz-hud .student-name-inp {
+  min-width: 0;
+  width: 100%;
+  font-size: 10pt;
+ }
+ .quiz-hud .hud-pill {
+  font-size: 8.8pt;
+  padding: 3px 7px;
+ }
+ .quiz-hud .hud-actions {
+  gap: 5px;
+ }
+ .quiz-hud .hud-actions .btn,
+ .quiz-hud .hud-actions select {
+  font-size: 9pt;
+  padding: 5px 8px;
+ }
+}
+@media print {
+ .zill-hud-mini {
+  display: none !important;
+ }
+}
+</style>
 </head>
 <body class="gate-locked copyright-locked">
 
@@ -1941,6 +2103,156 @@ body.gate-locked #accessGate { display: flex; }
    document.body.classList.add("gate-locked");
   }
  });
+})();
+</script>
+
+<script id="zillMobileHudJs">
+(function() {
+ var MOBILE_BP = 768;
+ var isMobileView = function() {
+  return (window.innerWidth || document.documentElement.clientWidth || 1024) <= MOBILE_BP;
+ };
+ var expandedAtY = null;
+
+ function extractCompactRatio(txt, fallback) {
+  if (!txt) return fallback;
+  var m = String(txt).match(/(\d+\s*\/\s*\d+)/);
+  if (m) return m[1].replace(/\s+/g, "");
+  return String(txt).replace(/\s+/g, " ").trim().slice(0, 12) || fallback;
+ }
+
+ function initZillMobileHud() {
+  var hud = document.getElementById("quizHud");
+  if (!hud) return;
+
+  var mini = document.getElementById("zillHudMini");
+  if (!mini) {
+   mini = document.createElement("div");
+   mini.id = "zillHudMini";
+   mini.className = "zill-hud-mini";
+   mini.innerHTML =
+    '<div class="zill-mini-info">' +
+     '<span class="zill-mini-pill zill-mini-time" id="zillMiniTimer">⏱️ 00:00</span>' +
+     '<span class="zill-mini-pill zill-mini-prog" id="zillMiniProg">📝 0/0</span>' +
+    '</div>' +
+    '<div class="zill-mini-actions">' +
+     '<button type="button" class="zill-mini-btn zill-mini-submit" id="zillMiniSubmit">📤 تسليم</button>' +
+     '<button type="button" class="zill-mini-btn zill-mini-toggle" id="zillMiniToggle" aria-expanded="false">▾ الأدوات</button>' +
+    '</div>' +
+    '<div class="zill-mini-track"><div class="zill-mini-fill" id="zillMiniFill"></div></div>';
+   hud.insertBefore(mini, hud.firstChild);
+  }
+
+  var miniTime = document.getElementById("zillMiniTimer");
+  var miniProg = document.getElementById("zillMiniProg");
+  var miniFill = document.getElementById("zillMiniFill");
+  var miniSubmit = document.getElementById("zillMiniSubmit");
+  var miniToggle = document.getElementById("zillMiniToggle");
+
+  var srcTime = document.getElementById("hudTimer");
+  var srcAns = document.getElementById("hudAnswered") || document.getElementById("hudScore");
+  var srcFill = document.getElementById("hudProgress");
+  var srcSubmit = document.getElementById("btnSubmitExam") || hud.querySelector('[data-act="submit-exam"]');
+
+  function syncMini() {
+   if (srcTime && miniTime) {
+    miniTime.textContent = srcTime.textContent || "⏱️ 00:00";
+    if (srcTime.classList.contains("danger")) miniTime.classList.add("danger");
+    else miniTime.classList.remove("danger");
+   }
+   if (srcAns && miniProg) {
+    var icon = srcAns.id === "hudScore" ? "🏆 " : "📝 ";
+    miniProg.textContent = icon + extractCompactRatio(srcAns.textContent, "0/0");
+   }
+   if (srcFill && miniFill) {
+    miniFill.style.width = srcFill.style.width || "0%";
+   }
+  }
+
+  function setCollapsed(collapse) {
+   if (collapse) {
+    hud.classList.add("hud-collapsed");
+    if (miniToggle) {
+     miniToggle.textContent = "▾ الأدوات";
+     miniToggle.setAttribute("aria-expanded", "false");
+    }
+    expandedAtY = null;
+   } else {
+    hud.classList.remove("hud-collapsed");
+    if (miniToggle) {
+     miniToggle.textContent = "▴ إخفاء";
+     miniToggle.setAttribute("aria-expanded", "true");
+    }
+    expandedAtY = window.scrollY || window.pageYOffset || 0;
+   }
+  }
+
+  if (miniToggle && !miniToggle.dataset.zillBound) {
+   miniToggle.dataset.zillBound = "1";
+   miniToggle.addEventListener("click", function() {
+    setCollapsed(!hud.classList.contains("hud-collapsed"));
+   });
+  }
+
+  if (miniSubmit && !miniSubmit.dataset.zillBound) {
+   miniSubmit.dataset.zillBound = "1";
+   miniSubmit.addEventListener("click", function() {
+    if (srcSubmit) srcSubmit.click();
+   });
+  }
+
+  if (!hud.dataset.zillActionsBound) {
+   hud.dataset.zillActionsBound = "1";
+   hud.addEventListener("click", function(e) {
+    if (!isMobileView()) return;
+    var btn = e.target && e.target.closest ? e.target.closest(".hud-actions button, .hud-actions .btn") : null;
+    if (btn && btn !== miniToggle) {
+     setTimeout(function() { setCollapsed(true); }, 120);
+    }
+   });
+  }
+
+  if (!hud.dataset.zillObsBound && typeof MutationObserver !== "undefined") {
+   hud.dataset.zillObsBound = "1";
+   var obs = new MutationObserver(syncMini);
+   if (srcTime) obs.observe(srcTime, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+   if (srcAns) obs.observe(srcAns, { childList: true, characterData: true, subtree: true });
+   if (srcFill) obs.observe(srcFill, { attributes: true, attributeFilter: ["style"] });
+  }
+
+  if (isMobileView()) {
+   setCollapsed(true);
+  } else {
+   setCollapsed(false);
+  }
+  syncMini();
+
+  if (!window.__zillHudResizeBound) {
+   window.__zillHudResizeBound = true;
+   window.addEventListener("resize", function() {
+    if (!isMobileView()) {
+     hud.classList.remove("hud-collapsed");
+    } else if (expandedAtY === null) {
+     setCollapsed(true);
+    }
+   });
+   window.addEventListener("scroll", function() {
+    if (!isMobileView() || expandedAtY === null || hud.classList.contains("hud-collapsed")) return;
+    var ae = document.activeElement;
+    if (ae && hud.contains(ae) && (ae.tagName === "INPUT" || ae.tagName === "SELECT" || ae.tagName === "TEXTAREA")) return;
+    var curY = window.scrollY || window.pageYOffset || 0;
+    if (Math.abs(curY - expandedAtY) > 160) {
+     setCollapsed(true);
+    }
+   }, { passive: true });
+  }
+ }
+
+ if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initZillMobileHud);
+ } else {
+  initZillMobileHud();
+ }
 })();
 </script>
 </body>
