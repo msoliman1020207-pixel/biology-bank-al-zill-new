@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v11.7) — نسخة الطالب — سلسلة «كتاب الظل»</title>
+<title>اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v12.2) — نسخة الطالب — سلسلة «كتاب الظل»</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -173,6 +173,83 @@ body.gate-locked #accessGate { display: flex; }
 }
 
 /* Student Exam Customizer Panel */
+
+/* v12.2 Student Multi-Chapter / Multi-Lesson / Multi-Part Scope Tree */
+.st-scope-wrap {
+ border: 1.5px solid #cbd5e1; border-radius: 11px; background: #f8fafc;
+ padding: 10px 12px; margin-bottom: 11px;
+}
+.st-scope-toolbar {
+ display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+ justify-content: space-between; margin-bottom: 9px;
+ padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
+}
+.st-scope-toolbar-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+.st-scope-pill {
+ background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc;
+ padding: 3px 10px; border-radius: 14px; font-size: 9.2pt; font-weight: 800;
+}
+.st-scope-grid {
+ display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+ gap: 8px; max-height: 360px; overflow-y: auto; padding: 2px;
+}
+.st-ch-box {
+ background: #fff; border: 1.5px solid #cbd5e1; border-radius: 9px;
+ padding: 8px 10px; transition: border-color 0.15s ease;
+}
+.st-ch-box.has-sel { border-color: #0f766e; background: #fcfffd; }
+.st-ch-head {
+ display: flex; align-items: center; gap: 6px; font-weight: 800;
+ color: #1b365d; font-size: 9.8pt;
+}
+.st-ch-head label { display: flex; align-items: center; gap: 6px; flex: 1; cursor: pointer; margin: 0; }
+.st-exp-btn {
+ background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+ border-radius: 6px; padding: 1px 7px; font-family: inherit;
+ font-size: 8.8pt; font-weight: 800; cursor: pointer;
+}
+.st-exp-btn:hover { background: #e2e8f0; }
+.st-cnt-pill {
+ background: #e2e8f0; color: #334155; border-radius: 10px;
+ padding: 1px 7px; font-size: 8.4pt; font-weight: 800; white-space: nowrap;
+}
+.st-ch-box.has-sel .st-cnt-pill.ch-pill { background: #ccfbf1; color: #0f766e; }
+.st-lessons-wrap { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e2e8f0; }
+.st-ls-box {
+ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px;
+ padding: 5px 8px; margin-bottom: 5px;
+}
+.st-ls-head { display: flex; align-items: center; gap: 5px; font-size: 9.2pt; font-weight: 700; color: #1e293b; }
+.st-ls-head label { display: flex; align-items: center; gap: 5px; flex: 1; cursor: pointer; margin: 0; }
+.st-parts-wrap { margin-top: 5px; padding-right: 18px; border-right: 2px solid #99f6e4; }
+.st-part-item {
+ display: flex; align-items: center; gap: 5px; font-size: 8.8pt;
+ color: #334155; padding: 2px 0; cursor: pointer;
+}
+.st-part-item span.pt-lbl { flex: 1; }
+.st-warn-insufficient {
+ display: none; background: #fef2f2; color: #991b1b;
+ border: 1.5px solid #fca5a5; border-right: 5px solid #dc2626;
+ border-radius: 9px; padding: 8px 12px; margin-bottom: 10px;
+ font-size: 9.8pt; font-weight: 800;
+}
+.st-warn-insufficient.show { display: block; }
+.st-bk-mq-banner {
+ background: linear-gradient(90deg, #1b365d, #0f766e); color: #fff;
+ padding: 9px 14px; border-radius: 9px; border-right: 6px solid #f59e0b;
+ margin: 14px 0 8px; display: flex; justify-content: space-between;
+ align-items: center; flex-wrap: wrap; gap: 6px;
+}
+.st-bk-sub-banner {
+ background: #fffbeb; color: #92400e; border: 1px solid #fcd34d;
+ border-right: 5px solid #d97706; border-radius: 8px;
+ padding: 6px 11px; margin: 8px 0; font-weight: 800; font-size: 10.6pt;
+ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+}
+@media (max-width: 640px) {
+ .st-scope-grid { grid-template-columns: 1fr; max-height: 300px; }
+}
+
 .builder-panel {
  background: #fff;
  border: 2px solid #1b365d;
@@ -795,7 +872,7 @@ body.gate-locked #accessGate { display: flex; }
  <div class="gate-card">
  <div class="gate-head">
  <div class="g-pill">سلسلة «كتاب الظل» التعليمية — الأحياء 3ث أزهر</div>
- <h1 id="gateTitle">🔐 اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v11.7) — نسخة الطالب</h1>
+ <h1 id="gateTitle">🔐 اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v12.2) — نسخة الطالب</h1>
  <p>إعداد وتأليف: الأستاذ محمود سليمان | بوابة الدخول المؤمّنة للطلاب</p>
  </div>
  <div class="gate-body">
@@ -821,7 +898,7 @@ body.gate-locked #accessGate { display: flex; }
 <div id="examShell">
  <header class="exam-cover">
  <div class="g-pill">سلسلة «كتاب الظل» — اختبار إلكتروني مؤمّن ومُخصّص للطلاب (v11.7 — طبعة 2026/2027م)</div>
- <h1>اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v11.7) — نسخة الطالب</h1>
+ <h1>اختبار سلسلة «كتاب الظل» التفاعلي المؤمّن (v12.2) — نسخة الطالب</h1>
  <h2>الأحياء وعلوم الأرض — الصف الثالث الثانوي الأزهري (طبعة 2026/2027م)</h2>
  <div class="meta">
  <strong>إعداد وتأليف:</strong> الأستاذ محمود سليمان &nbsp;|&nbsp;
@@ -833,35 +910,48 @@ body.gate-locked #accessGate { display: flex; }
  🛡️ نسخة طلابية مؤمّنة — خصّص الفصل والدرس وعدد الأسئلة والمدة، وأعد الامتحان بأسئلة متغيرة مع مراجعة أخطائك السابقة تلقائيًا.
  </div>
 
- <!-- STUDENT EXAM CUSTOMIZER PANEL -->
+ <!-- STUDENT EXAM CUSTOMIZER PANEL (v12.2 — اختيار متعدد للفصول والدروس وأجزاء المنهج) -->
  <section class="builder-panel" id="studentBuilderPanel">
  <div class="builder-head">
- <h3>🎛️ تخصيص الامتحان (اختر الفصل والدرس وعدد الأسئلة والمدة والأخطاء)</h3>
+ <h3>🎛️ تخصيص الامتحان (اختيار متعدد للفصول والدروس وأجزاء المنهج + العدد والمدة)</h3>
  <button type="button" class="btn btn-outline btn-xs" id="btnToggleBuilderBody">إخفاء / طيّ</button>
  </div>
  <div id="studentBuilderBody">
+
+ <div class="st-scope-wrap">
+ <div class="st-scope-toolbar">
+ <strong style="color:#1b365d;font-size:10.4pt;">1️⃣ حدد الفصول والدروس وأجزاء المنهج المطلوبة (يمكنك الجمع بين أكثر من فصل ودرس وجزء):</strong>
+ <div class="st-scope-toolbar-btns">
+ <button type="button" class="btn btn-teal btn-xs" id="btnStScopeAll">☑️ تحديد كل الفصول</button>
+ <button type="button" class="btn btn-outline btn-xs" id="btnStScopeNone">☐ إلغاء الكل</button>
+ <button type="button" class="btn btn-outline btn-xs" id="btnStExpandAll">▾ توسيع الدروس والأجزاء</button>
+ <button type="button" class="btn btn-outline btn-xs" id="btnStCollapseAll">▸ طيّ الكل</button>
+ <span class="st-scope-pill" id="stScopeSelectedSummary">المحدد: 0 فصل / 0 درس / 0 جزء</span>
+ </div>
+ </div>
+ <div class="st-scope-grid" id="stScopeTree"></div>
+ </div>
+
  <div class="builder-grid">
  <div class="b-field">
- <label for="stChSelect">1️⃣ اختر الفصل:</label>
- <select id="stChSelect"></select>
- </div>
- <div class="b-field">
- <label for="stLessonSelect">2️⃣ اختر الدرس داخل الفصل:</label>
- <select id="stLessonSelect"></select>
- </div>
- <div class="b-field">
- <label for="stTypeSelect">3️⃣ نوع الأسئلة:</label>
+ <label for="stTypeSelect">2️⃣ نوع الأسئلة:</label>
  <select id="stTypeSelect">
  <option value="ALL">الكل (اختر + مقالي + أشكال)</option>
  <option value="MCQ">🔘 اختر من متعدد فقط</option>
  <option value="ESSAY">✍️ مقالي وأشكال فقط</option>
  </select>
  </div>
+ <div class="b-field" id="stDifficultyWrap" style="display:none;">
+ <label for="stDifficultySelect">🎯 مستوى الصعوبة:</label>
+ <select id="stDifficultySelect">
+ <option value="ALL">جميع مستويات الصعوبة</option>
+ <option value="سهل">🟢 سهل</option>
+ <option value="متوسط">🟡 متوسط</option>
+ <option value="صعب">🔴 صعب</option>
+ </select>
  </div>
-
- <div class="builder-grid">
  <div class="b-field">
- <label for="stCountInp">4️⃣ عدد أسئلة الامتحان:</label>
+ <label for="stCountInp">3️⃣ عدد أسئلة الامتحان:</label>
  <input type="number" id="stCountInp" min="1" max="500" value="20" />
  <div class="quick-chips" id="stCountChips">
  <button type="button" class="q-chip" data-qcnt="10">10</button>
@@ -872,7 +962,7 @@ body.gate-locked #accessGate { display: flex; }
  </div>
  </div>
  <div class="b-field">
- <label for="stDurationSelect">5️⃣ مدة الامتحان:</label>
+ <label for="stDurationSelect">4️⃣ مدة الامتحان:</label>
  <select id="stDurationSelect">
  <option value="0">⏱️ وقت مفتوح (بدون عد تنازلي)</option>
  <option value="10">⏳ 10 دقائق</option>
@@ -891,6 +981,8 @@ body.gate-locked #accessGate { display: flex; }
  </div>
  </div>
 
+ <div class="st-warn-insufficient" id="stInsufficientWarn"></div>
+
  <div class="builder-opts-box">
  <div class="opt-row">
  <label><input type="checkbox" id="stAvoidSeen" checked /> 🔀 تغيير الأسئلة في كل امتحان (الأولوية للأسئلة الجديدة التي لم تمتحن فيها بعد)</label>
@@ -899,7 +991,7 @@ body.gate-locked #accessGate { display: flex; }
  <div class="opt-row">
  <label><input type="checkbox" id="stIncludeWrong" checked /> 🔁 إضافة أسئلة أخطائي السابقة في الامتحان الجديد (<strong style="color:#be123c;" id="stWrongTotalBadge">0 خطأ محفوظ</strong>)</label>
  <select id="stWrongScope">
- <option value="scope">أخطاء الفصل/الدرس المحدد فقط</option>
+ <option value="scope" selected>أخطاء الأجزاء المحددة فقط (موصى به)</option>
  <option value="all">جميع أخطائي من كل الفصول</option>
  </select>
  </div>
@@ -1158,65 +1250,414 @@ body.gate-locked #accessGate { display: flex; }
   el.style.display = "block";
  }
 
+
+// =========================================================================
+// CURRICULUM PARTS TAXONOMY (طبعة 2026/2027م — أجزاء المنهج الفرعية)
+// =========================================================================
+var CURRICULUM_PARTS = {
+ ch1_l1: [
+  { id: "ch1_l1_p1", title: "الدعامة في النبات (الفسيولوجية والتركيبية)", kw: ["فسيولوجي","تركيبي","فجوة","أسموز","انتفاخ","توتّر","توتر","ذبول","كيوتين","سليلوز","لجنين","سيوبرين","سوبرين","فلين","كولنشيم","إسكلرنشيم","اسكلرنشيم","بشرة","شمعي","نبات","جدار الخل","التشرب","الضغط الامتلا","الترسيب"] },
+  { id: "ch1_l1_p2", title: "الهيكل المحوري (العمود الفقري، الجمجمة، القفص الصدري)", kw: ["فقرة","فقرات","عمود فقري","عنقي","صدري","ظهري","قطني","عجزي","عصعص","جمجم","ثقب كبير","مخي","وجهي","قفص","ضلع","ضلوع","عائم","عائمة","قص","نتوء","حلقة شوك","قناة عصبي","هيكل محوري"] },
+  { id: "ch1_l1_p3", title: "الهيكل الطرفي (الحزام الصدري والحوضي والأطراف)", kw: ["حزام","لوح الكتف","ترقوة","عضد","ساعد","زند","كعبرة","رسغ","راحة","مشط","أمشاط","سلامي","حوض","حرقفة","ورك","عانة","ارتفاق","تجويف أروح","تجويف حقي","فخذ","قصبة","شظية","رضفة","عرقوب","كعب","قدم","يد","طرف علوي","طرف سفلي","هيكل طرفي"] },
+  { id: "ch1_l1_p4", title: "الغضاريف والمفاصل والأربطة والأوتار", kw: ["غضروف","غضاريف","مفصل","مفاصل","زلالي","ليفي","غضروفي","رباط","أربطة","صليبي","وسطي","جانبي","وتر","أوتار","أخيل","تمزق","احتكاك","مرونة"] }
+ ],
+ ch1_l2: [
+  { id: "ch1_l2_p1", title: "الحركة في النبات (اللمس، النوم واليقظة، الانتحاء، الشد، الدورانية)", kw: ["مستحية","لمس","نوم","يقظة","انتحاء","محلاق","محاليق","متسلق","جذور شادة","أبصال","كورمات","إيلوديا","ايلوديا","دوراني","سيتوبلازم","بلاستيد","أوكسين","نبات"] },
+  { id: "ch1_l2_p2", title: "الجهاز العضلي وتركيب العضلة الهيكلية والقطعة العضلية", kw: ["حزمة","حزم","ليفة","ألياف","لييفة","لييفات","ساركوليما","ساركوبلازم","ساركومير","قطعة عضلي","أكتين","ميوسين","منطقة مضيئة","شبه مضيئة","داكنة","خط z","خطوط z","خطي z","ملساء","قلبية","هيكلية","مخططة","عضل"] },
+  { id: "ch1_l2_p3", title: "آلية الانقباض العضلي والإجهاد والشد العضلي", kw: ["انقباض","انبساط","هكسلي","خيوط منزلقة","روابط مستعرض","كالسيوم","أستيل كولين","استيل كولين","كولين إستيريز","كولين استيريز","استقطاب","صوديوم","بوتاسيوم","atp","جليكوجين","لاكتيك","إجهاد","اجهاد","شد عضلي","تنفس لا هوائي","كل أو لاشيء","الكل أو اللاشيء","توأمية","وصلة عصبية","حويصلات"] }
+ ],
+ ch2_l1: [
+  { id: "ch2_l1_p1", title: "الهرمونات في النبات (الأوكسينات)", kw: ["نبات","أوكسين","اوكسين","أندول","اندول","قمة نامي","بويسن","جنسن","انتحاء","نضج الثمار","تساقط الأوراق"] },
+  { id: "ch2_l1_p2", title: "التنظيم الهرموني في الإنسان والغدة النخامية", kw: ["نخامي","تحت المهاد","فص أمامي","فص خلفي","غدي","عصبي","نمو","gh","عملقة","قزامة","أكروميجالي","اكروميجالي","tsh","acth","fsh","lh","برولاكتين","أوكسيتوسين","اوكسيتوسين","adh","قابض للأوعية","مضاد لإدرار","ستارلنج","كلود برنار","غدد صماء","مختلطة"] }
+ ],
+ ch2_l2: [
+  { id: "ch2_l2_p1", title: "الغدة الدرقية والغدد جارات الدرقية", kw: ["درقي","ثيروكسين","يود","كالسيتونين","جويتر","بسيط","جحوظي","قماءة","ميكسوديما","جارات","باراثورمون","كالسيوم","هشاشة","تشنجات","أيض","حويصل"] },
+  { id: "ch2_l2_p2", title: "الغدتان الكظريتان والبنكرياس", kw: ["كظري","قشرة","نخاع","ألدوستيرون","الدوستيرون","كورتيزون","كورتيكوستيرون","أدرينالين","ادرينالين","نور أدرينالين","طوارئ","بنكرياس","لانجرهانز","إنسولين","انسولين","أنسولين","جلوكاجون","بيتا","ألفا","بول سكري","سكر الدم","جليكوجين"] },
+  { id: "ch2_l2_p3", title: "هرمونات المناسل والقناة الهضمية", kw: ["مناسل","خصية","مبيض","تستوستيرون","أندروستيرون","إستروجين","استروجين","بروجسترون","بروجيستيرون","ريلاكسين","جاسترين","سكرتين","كوليسيستوكينين","معدة","أمعاء","إثني عشر","قناة هضمية"] }
+ ],
+ ch3_l1: [
+  { id: "ch3_l1_p1", title: "التكاثر اللاجنسي (الانشطار، التبرعم، التجدد، الجراثيم، التوالد البكري، زراعة الأنسجة)", kw: ["انشطار","أميبا","بكتيريا","غلاف كيتين","تبرعم","خميرة","هيدرا","إسفنج","تجدد","بلاناريا","نجم بحر","قرص وسطي","جراثيم","عفن الخبز","عيش الغراب","توالد بكري","نحل","منّ","حشرة المن","ضفدع","أرانب","زراعة الأنسجة","جوز الهند","لاجنسي"] },
+  { id: "ch3_l1_p2", title: "التكاثر الجنسي (الاقتران والأمشاج)", kw: ["اقتران","سلمي","جانبي","إسبيروجيرا","اسبيروجيرا","زيجوسبور","لاقحة جرثوم","قناة اقتران","أمشاج","تكاثر جنسي","خيط طحلبي","خيوط"] },
+  { id: "ch3_l1_p3", title: "تعاقب الأجيال (بلازموديوم الملاريا ونبات الفوجير)", kw: ["تعاقب","ملاريا","بلازموديوم","أنوفيليس","انوفيليس","سبوروزويت","ميروزويت","طور حركي","كيس البيض","تقطع","فوجير","سرخس","سراخس","طور مشيجي","طور جرثومي","أنثريديا","انثريديا","أرشيجونيا","ارشيجونيا","سابحات","حوافظ جرثومية","بثرات"] }
+ ],
+ ch3_l2: [
+  { id: "ch3_l2_p1", title: "تركيب الزهرة وتكوين حبوب اللقاح والبويضات", kw: ["زهرة","كأس","تويج","طلع","متاع","متك","خيط","سبلة","بتلة","قنابة","حبوب لقاح","حبة لقاح","جرثومية أمية","جراثيم صغيرة","نواة أنبوبية","نواة مولدة","كيس جنيني","نيوسيلة","نقير","خلية بيضة","سمتية","مساعدت"] },
+  { id: "ch3_l2_p2", title: "التلقيح والإخصاب المزدوج وتكوين البذور والثمار", kw: ["تلقيح","ذاتي","خلطي","أنبوبة لقاح","إخصاب مزدوج","اندماج ثلاثي","إندوسبيرم","اندوسبيرم","فلقة","فلقتين","قصرة","بذرة","بذور","ثمرة","ثمار","كاذبة","تفاح","إثمار عذري","اثمار عذري","موز","أناناس","باذنجان","بلح","قرع","رمان","فول","ذرة","قمح","بسلة"] }
+ ],
+ ch3_l3: [
+  { id: "ch3_l3_p1", title: "الجهاز التناسلي الذكري وتكوين الحيوانات المنوية", kw: ["ذكري","خصية","خصيتين","صفن","أنيبيبات منوية","سرتولي","خلايا بينية","بربخ","وعاء ناقل","حوصلتان منويتان","بروستاتا","كوبر","حيوان منوي","حيوانات منوية","رأس","عنق","قطعة وسطى","ذيل","جسم قمي","أمهات المني","منوية أولية","منوية ثانوية","طلائع منوية","تشكيل نهائي"] },
+  { id: "ch3_l3_p2", title: "الجهاز التناسلي الأنثوي وتكوين البويضات ودورة الطمث", kw: ["أنثوي","مبيض","فالوب","رحم","مهبل","بويض","أمهات البيض","بيضية أولية","بيضية ثانوية","جسم قطبي","جراف","حويصلة","تبويض","جسم أصفر","طمث","حيض","نضج البويضة","بطانة الرحم","يوم 14","اليوم 14","28 يوم"] }
+ ],
+ ch3_l4: [
+  { id: "ch3_l4_p1", title: "الإخصاب والحمل ومراحل نمو الجنين والتوائم", kw: ["إخصاب","هيالورونيديز","هيالورونيك","تفلج","توتية","انغماس","مشيمة","حبل سري","أغشية جنينية","رهلي","سلي","سلى","حمل","مرحلة أولى","مرحلة ثانية","مرحلة ثالثة","ولادة","توأم","توائم","متماثل","غير متماثل","سيامي"] },
+  { id: "ch3_l4_p2", title: "وسائل منع الحمل والتقنيات الحديثة", kw: ["منع الحمل","أقراص","لولب","واقي ذكري","تعقيم جراحي","ربط قناتي","أطفال الأنابيب","زراعة الأنوية","بنوك الأمشاج","تجميد","تحكم في جنس","طرد مركزي","تقنيات"] }
+ ],
+ ch4_l1: [
+  { id: "ch4_l1_p1", title: "المناعة التركيبية في النبات", kw: ["تركيبية","أدمة","شعيرات","أشواك","جدار خلوي","فلين","تيلوزات","تيلوز","صموغ","صمغ","غلاف عازل","حساسية مفرطة","تراكيب مناعية خلوية","انتفاخ جدر"] },
+  { id: "ch4_l1_p2", title: "المناعة البيوكيميائية في النبات", kw: ["بيوكيميائية","مستقبلات","فينولات","جلوكوزيدات","أحماض أمينية غير بروتينية","كانافانين","سيفالوسبورين","بروتينات مضادة","إنزيمات نزع السمية","مواد كيميائية مضادة"] }
+ ],
+ ch4_l2: [
+  { id: "ch4_l2_p1", title: "الأعضاء الليمفاوية وخلايا الدم البيضاء", kw: ["أعضاء ليمفاوية","نخاع العظام","تيموسية","تيموسين","لوزتان","طحال","بقع باير","عقد ليمفاوية","خلايا بائية","خلايا تائية","قاتلة طبيعية","nk","مساعدة","سامة","مثبطة","كابحة","بلعمية","صارية","قاعدية","حامضية","متعادلة","وحيدة النواة","مقيمة","دوارة"] },
+  { id: "ch4_l2_p2", title: "المواد الكيميائية المساعدة والأجسام المضادة", kw: ["كيموكينات","إنترلوكينات","انترلوكينات","متممات","مكملات","إنترفيرونات","انترفيرونات","جسم مضاد","أجسام مضادة","أنتيجين","انتيجين","سلسلة ثقيلة","سلسلة خفيفة","موقع متغير","موقع ثابت","ثنائي كبريتيد","igm","igg","iga","ige","igd","تعادل","تلازن","إلصاق","ترسيب","تحلل","إبطال مفعول"] }
+ ],
+ ch4_l3: [
+  { id: "ch4_l3_p1", title: "المناعة الفطرية (خط الدفاع الأول والثاني)", kw: ["فطرية","طبيعية","غير متخصصة","خط الدفاع الأول","خط الدفاع الثاني","جلد","كيراتين","عرق","شمع الأذن","دموع","مخاط","أهداب","لعاب","حمض الهيدروكلوريك","hcl","التهاب","هيستامين","تمدد الأوعية","إنترفيرون"] },
+  { id: "ch4_l3_p2", title: "المناعة المكتسبة (الخلطية والخلوية والاستجابة الأولية والثانوية)", kw: ["مكتسبة","تكيفية","خط الدفاع الثالث","خلطية","خلوية","وسيطية","mhc","توافق نسيجي","سيتوكينات","بيرفورين","سموم ليمفاوية","ذاكرة","استجابة أولية","استجابة ثانوية","بلازمية","تثبيط","ليمفوكينات","تنظيم درجة الاستجابة"] }
+ ],
+ ch5_l1: [
+  { id: "ch5_l1_p1", title: "جهود العلماء لمعرفة المادة الوراثية", kw: ["جريفث","التحول البكتيري","إيفري","افري","سلالة s","سلالة r","التهاب رئوي","دي أوكسي ريبونيوكليز","لاقمات","فاج","بكتيريوفاج","هيرشي","تشيس","فوسفور مشع","كبريت مشع","كمية dna","أمشاج","خليه جسدية"] },
+  { id: "ch5_l1_p2", title: "تركيب DNA (النيوكليوتيدات ونموذج واطسون وكريك)", kw: ["نيوكليوتيد","دي أوكسي ريبوز","فوسفات","قاعدة نيتروجينية","بيورينات","بيريميدينات","أدينين","جوانين","سيتوزين","ثايمين","فرانكلين","حيود أشعة x","واطسون","كريك","لولب مزدوج","روابط هيدروجينية","هيكل سكر","3'","5'","متعاكس","لفة","لفات"] }
+ ],
+ ch5_l2: [
+  { id: "ch5_l2_p1", title: "تضاعف DNA وإصلاح العيوب", kw: ["تضاعف","لولب","بلمرة","ربط","قطع","شريط رئيسي","شريط متأخر","إصلاح عيوب","تلف","فقد قواعد","إنزيمات الربط","شبه محافظ","5000 قاعدة"] },
+  { id: "ch5_l2_p2", title: "DNA في أوليات وحقيقيات النواة والمحتوى الجيني", kw: ["أوليات","حقيقيات","بلازميد","حلقي","كروماتين","هيستون","هستون","غير هيستون","نيوكليوسوم","محتوى جيني","متكرر","حبيبات طرفية","تيلومير","سلمندر","إنترو","لا يمثل شفرة","تكدس","ميتوكوندريا"] }
+ ],
+ ch5_l3: [
+  { id: "ch5_l3_p1", title: "أنواع الطفرات (الجينية والصبغية التركيبية والعددية)", kw: ["طفرة جينية","طفرة صبغية","تركيبية","عددية","تضاعف صبغي","3ن","4ن","تضاعف ثلاثي","نقص","زيادة","انقلاب","انتقال","حقيقية","غير حقيقية","مشيجية","جسمية","سائدة","متنحية"] },
+  { id: "ch5_l3_p2", title: "أسباب الطفرات (تلقائية ومستحدثة) وأهميتها", kw: ["تلقائية","مستحدثة","أشعة","كولشيسين","خردل","حمض النيتروز","أشعة جاما","فوق بنفسجية","بنسليوم","أنكن","أغنام","ثمار كبيرة","قمة نامية","تتضاعف"] }
+ ],
+ ch6_l1: [
+  { id: "ch6_l1_p1", title: "أنواع RNA (mRNA, rRNA, tRNA) وعملية النسخ", kw: ["mrna","rrna","trna","نسخ","محفز","بلمرة rna","يوراسيل","ذيل عديد الأدينين","ذيل عديد","مضاد الكودون","cca","ريبوسوم","نوية","تحت وحدة","بوليسوم","عديد الريبوسوم"] },
+  { id: "ch6_l1_p2", title: "الشفرة الوراثية والترجمة وتخليق البروتين", kw: ["شفرة","كودون","aug","uaa","uag","uga","ميثيونين","كودون وقف","كودون بدء","عامل إطلاق","ترجمة","تفاعل نقل الببتيديل","رابطة ببتيدية","حمض أميني","أحماض أمينية","سلسلة عديد الببتيد","موقع أمينو أسيل","موقع ببتيديل","تخليق البروتين"] }
+ ],
+ ch6_l2: [
+  { id: "ch6_l2_p1", title: "التكنولوجيا الجزيئية (DNA المهجن، إنزيمات القصر، استنساخ DNA وPCR)", kw: ["مهجن","تهجين","قصر","أطراف لاصقة","معدلة","ميثيل","نسخ عكسي","استنساخ","بلازميد","pcr","تاك بوليميريز","جهاز pcr","مضاعفة dna"] },
+  { id: "ch6_l2_p2", title: "الهندسة الوراثية (DNA معاد الاتحاد) والجينوم البشري", kw: ["معاد الاتحاد","هندسة وراثية","إنسولين بشري","إنترفيرون","بكتيريا عقدية","بقوليات","تثبيت النيتروجين","دروسوفيلا","ذباب الفاكهة","جينوم بشري","خريطة جينية","بصمة وراثية","كروموسوم 8","كروموسوم 9","كروموسوم 11","كروموسوم x","هيموفيليا","عمى الألوان"] }
+ ],
+ ch7_l1: [
+  { id: "ch7_l1_p1", title: "علم الجيولوجيا ومكونات كوكب الأرض", kw: ["جيولوجيا","فروع","جيوكيمياء","جيوفيزياء","هندسية","طبقات","أحافير","قشرة","سيال","سيما","وشاح","أسينوسفير","لب خارجي","لب داخلي","غلاف جوي","غلاف مائي","ضغط جوي","نيكل","حديد","أكسجين","نيتروجين"] },
+  { id: "ch7_l1_p2", title: "التراكيب الجيولوجية (الأولية والثانوية: الطيات، الفوالق، الفواصل)", kw: ["تراكيب أولية","تراكيب ثانوية","تطبق متقاطع","علامات النيم","تشققات طينية","تدرج طبقي","طية","طيات","محدبة","مقعرة","مستوى محوري","جناح","محور","فالق","فوالق","عادي","معكوس","دسر","زحفي","ذو حركة أفقية","بارز","ساتر","خسفي","خندقي","حائط علوي","حائط سفلي","بريشيا","فاصل","فواصل","مسلات"] },
+  { id: "ch7_l1_p3", title: "أسطح عدم التوافق والجيولوجيا التاريخية", kw: ["عدم توافق","متباين","زاوي","انقطاعي","كونجلوميرات","حفريات مرشدة","حقب","دهر","كامبري","أوردوفيشي","سيلوري","ديفوني","كربوني","برمي","ترياسي","جوراسي","طباشيري","حياة قديمة","متوسطة","حديثة","باليوزوي","ميزوزوي","سينوزوي","سلم جيولوجي","عمر الأرض"] }
+ ],
+ ch7_l2: [
+  { id: "ch7_l2_p1", title: "تعريف المعدن والتركيب الكيميائي والأنظمة البلورية", kw: ["معدن","متبلر","غير عضوي","مجموعات معدنية","سيليكات","كربونات","أكاسيد","كبريتيدات","كبريتات","معادن عنصرية","ذهب","ماس","جرافيت","كبريت","فصيلة","بلور","بلورية","مكعبي","رباعي","معيني قائم","أحادي الميل","ثلاثي الميل","سداسي","ثلاثي","محاور","زوايا","تماثل"] },
+  { id: "ch7_l2_p2", title: "الخواص الفيزيائية للمعادن (البصرية والتماسكية)", kw: ["بريق","فلزي","لافلزي","زجاجي","لؤلؤي","ماسي","ترابي","لون","مخدش","عرض الألوان","أوبال","ماس","شفافية","صلادة","موهس","تلك","جبس","كالسيت","فلوريت","أباتيت","أورثوكليز","كوارتز","توباز","كوراندوم","انفصام","مكسر","محاري","مسنن","طرق وسحب","وزن نوعي","جالينا","مغناطيسية","مذاق","هاليت"] }
+ ],
+ ch7_l3: [
+  { id: "ch7_l3_p1", title: "دورة الصخور والصخور النارية", kw: ["دورة الصخور","هاتون","ناري","نارية","صهارة","ماجما","لافا","بوين","جوفي","متداخل","سطحي","بركاني","خشن","بورفيري","زجاجي","دقيق","فقاعي","فوق قاعدية","قاعدية","متوسطة","حامضية","جرانيت","بازلت","جابرو","أنديزيت","ديوريت","رايولايت","أوبسيديان","بيومس","كوماتيت","بريدوتيت","باثوليث","لاكوليث","لوبوليث","عروق","جدد","بركان","براكين","قنابل","رماد"] },
+  { id: "ch7_l3_p2", title: "الصخور الرسوبية", kw: ["رسوبي","رسوبية","فتاتية","كيميائية","عضوية","بيوكيميائية","زلط","كونجلوميرات","بريشيا","رمل","حجر رملي","طين","طفل","متورق","غروي","حجر جيري","دولوميت","صوان","متبخرات","جبس","أنهيدريت","ملح صخري","حديد أسوان","فوسفات","فحم","نفط","بترول","كيروجين","طفل نفطي","خزان","مصدر"] },
+  { id: "ch7_l3_p3", title: "الصخور المتحولة", kw: ["متحول","متحولة","حرارة","ضغط","كتلية","متورقة","رخام","كوارتزيت","أردواز","شيست","ميكائي","نيس","إعادة تبلور","تورق","تحول"] }
+ ]
+};
+
+var CURRICULUM_PART_MAP = {};
+(function() {
+ for (var lid in CURRICULUM_PARTS) {
+  if (!CURRICULUM_PARTS.hasOwnProperty(lid)) continue;
+  var arr = CURRICULUM_PARTS[lid];
+  for (var i = 0; i < arr.length; i++) {
+   CURRICULUM_PART_MAP[arr[i].id] = { id: arr[i].id, lessonId: lid, title: arr[i].title };
+  }
+ }
+})();
+
+function getPartsForLesson(lessonId) {
+ if (CURRICULUM_PARTS[lessonId]) return CURRICULUM_PARTS[lessonId];
+ return [{ id: lessonId + "_p1", title: "الدرس كاملًا", kw: [] }];
+}
+
+function getQuestionPartId(q) {
+ if (!q) return "";
+ if (q.partId && CURRICULUM_PART_MAP[q.partId] && CURRICULUM_PART_MAP[q.partId].lessonId === q.lessonId) {
+  return q.partId;
+ }
+ var parts = getPartsForLesson(q.lessonId);
+ if (parts.length <= 1) return parts[0].id;
+ var blob = (String(q.stem || "") + " " + (Array.isArray(q.choices) ? q.choices.join(" ") : "") + " " + String(q.answer || "")).toLowerCase();
+ var bestId = parts[0].id;
+ var bestScore = 0;
+ for (var i = 0; i < parts.length; i++) {
+  var kws = parts[i].kw || [];
+  var sc = 0;
+  for (var k = 0; k < kws.length; k++) {
+   if (blob.indexOf(kws[k]) !== -1) sc += (kws[k].length >= 6 ? 2 : 1);
+  }
+  if (sc > bestScore) {
+   bestScore = sc;
+   bestId = parts[i].id;
+  }
+ }
+ return bestId;
+}
+
+function getPartTitleById(partId) {
+ return CURRICULUM_PART_MAP[partId] ? CURRICULUM_PART_MAP[partId].title : "";
+}
+
  // =========================================================================
- // STUDENT CUSTOMIZER (Chapter / Lesson / Type / Count / Duration / Mistakes)
+ // STUDENT MULTI-SCOPE CUSTOMIZER (v12.2 — Chapters + Lessons + Parts)
  // =========================================================================
- function populateBuilderChapters() {
-  var sel = byId("stChSelect");
-  var opts = '<option value="ALL">جميع الفصول المتاحة (' + ALL_QUESTIONS.length + ' سؤالًا)</option>';
-  CURRICULUM.forEach(function(ch) {
-   var cnt = ALL_QUESTIONS.filter(function(q) { return q.chKey === ch.key; }).length;
-   if (cnt > 0) {
-    opts += '<option value="' + ch.key + '">' + esc(ch.title) + ' (' + cnt + ' سؤالًا)</option>';
-   }
-  });
-  sel.innerHTML = opts;
-  populateBuilderLessons();
+ var ST_SELECTED_PARTS = {};
+ var ST_EXPANDED_CH = {};
+ var ST_EXPANDED_LS = {};
+ var ST_Q_PART_CACHE = {};
+
+ function getStudentQPartId(q) {
+  if (!ST_Q_PART_CACHE[q.id]) ST_Q_PART_CACHE[q.id] = getQuestionPartId(q);
+  return ST_Q_PART_CACHE[q.id];
  }
 
- function populateBuilderLessons() {
-  var chVal = byId("stChSelect").value;
-  var lSel = byId("stLessonSelect");
-  var opts = "";
-  if (chVal === "ALL") {
-   opts = '<option value="ALL">جميع الدروس في كل الفصول (' + ALL_QUESTIONS.length + ' سؤالًا)</option>';
-   CURRICULUM.forEach(function(ch) {
-    (ch.lessons || []).forEach(function(ls) {
-     var cnt = ALL_QUESTIONS.filter(function(q) { return q.chKey === ch.key && q.lessonId === ls.id; }).length;
-     if (cnt > 0) {
-      opts += '<option value="' + ls.id + '">[' + esc(ch.short) + '] ' + esc(ls.title) + ' (' + cnt + ')</option>';
+ function normalizeStudentType(raw) {
+  var s = String(raw || "").trim();
+  if (!s) return "أسئلة مقالية";
+  if (s.indexOf("اختر") !== -1 || s.indexOf("ظلل") !== -1) return "اختر";
+  if (s.indexOf("ادرس") !== -1 || s.indexOf("الشكل") !== -1 || s.indexOf("الرسم المقابل") !== -1) return "ادرس الشكل";
+  if (s.indexOf("علل") !== -1 || s.indexOf("فسر") !== -1) return "علل";
+  if (s.indexOf("ماذا يحدث") !== -1 || s.indexOf("النتائج المترتبة") !== -1) return "ماذا يحدث";
+  if (s.indexOf("مصطلح") !== -1) return "مصطلح علمي";
+  if (s.indexOf("قارن") !== -1 || s.indexOf("الفرق بين") !== -1) return "قارن";
+  if (s.indexOf("صوب") !== -1 || s.indexOf("صوّب") !== -1 || s.indexOf("صحح") !== -1 || s.indexOf("مدى صحة") !== -1) return "صوب";
+  if (s.indexOf("الشاذ") !== -1 || s.indexOf("استخرج") !== -1) return "استخرج الشاذ";
+  if (s.indexOf("ارسم") !== -1 || s.indexOf("بالرسم") !== -1 || s.indexOf("برسم") !== -1) return "ارسم";
+  if (s.indexOf("المقصود") !== -1 || s.indexOf("عرف") !== -1) return "ما المقصود";
+  if (s.indexOf("مسألة") !== -1 || s.indexOf("احسب") !== -1) return "مسألة";
+  if (s.indexOf("أكمل") !== -1) return "أكمل";
+  return s;
+ }
+
+ function matchesStudentTypeFilter(q, typeVal) {
+  if (!typeVal || typeVal === "ALL") return true;
+  if (typeVal === "MCQ") return isMcq(q);
+  if (typeVal === "ESSAY") return !isMcq(q);
+  return normalizeStudentType(q.qtype) === typeVal;
+ }
+
+ function matchesStudentDiffFilter(q) {
+  var wrap = byId("stDifficultyWrap");
+  var sel = byId("stDifficultySelect");
+  if (!wrap || wrap.style.display === "none" || !sel || sel.value === "ALL") return true;
+  return String(q.difficulty || "") === sel.value;
+ }
+
+ function populateStudentTypeAndDifficulty() {
+  var sel = byId("stTypeSelect");
+  if (sel) {
+   var counts = {};
+   ALL_QUESTIONS.forEach(function(q) {
+    var nt = normalizeStudentType(q.qtype);
+    counts[nt] = (counts[nt] || 0) + 1;
+   });
+   var mcqCnt = ALL_QUESTIONS.filter(isMcq).length;
+   var essayCnt = ALL_QUESTIONS.length - mcqCnt;
+   var opts = '<option value="ALL">الكل (اختر + مقالي + أشكال — ' + ALL_QUESTIONS.length + ')</option>' +
+    '<option value="MCQ">🔘 اختر من متعدد فقط (' + mcqCnt + ')</option>' +
+    '<option value="ESSAY">✍️ مقالي وأشكال فقط (' + essayCnt + ')</option>';
+   var orderedTypes = ["علل", "ماذا يحدث", "مصطلح علمي", "قارن", "صوب", "استخرج الشاذ", "ادرس الشكل", "ارسم", "ما المقصود", "مسألة", "أكمل", "أسئلة مقالية"];
+   orderedTypes.forEach(function(tp) {
+    if (counts[tp] > 0) {
+     opts += '<option value="' + esc(tp) + '">📌 ' + esc(tp) + ' (' + counts[tp] + ')</option>';
+    }
+   });
+   sel.innerHTML = opts;
+  }
+  var hasDiff = ALL_QUESTIONS.some(function(q) { return !!(q.difficulty && String(q.difficulty).trim()); });
+  var dWrap = byId("stDifficultyWrap");
+  if (dWrap) dWrap.style.display = hasDiff ? "block" : "none";
+ }
+
+ function initStudentScopeDefaults() {
+  ST_SELECTED_PARTS = {};
+  ST_EXPANDED_CH = {};
+  ST_EXPANDED_LS = {};
+  var firstExpanded = false;
+  CURRICULUM.forEach(function(ch) {
+   var chQs = ALL_QUESTIONS.filter(function(q) { return q.chKey === ch.key; });
+   if (!chQs.length) return;
+   if (!firstExpanded) { ST_EXPANDED_CH[ch.key] = true; firstExpanded = true; }
+   (ch.lessons || []).forEach(function(ls) {
+    var parts = getPartsForLesson(ls.id);
+    parts.forEach(function(pt) {
+     if (ALL_QUESTIONS.some(function(q) { return q.lessonId === ls.id && getStudentQPartId(q) === pt.id; })) {
+      ST_SELECTED_PARTS[pt.id] = true;
      }
     });
    });
-  } else {
-   var chObj = null;
-   for (var i = 0; i < CURRICULUM.length; i++) {
-    if (CURRICULUM[i].key === chVal) { chObj = CURRICULUM[i]; break; }
-   }
-   var chTotal = ALL_QUESTIONS.filter(function(q) { return q.chKey === chVal; }).length;
-   opts = '<option value="ALL">جميع دروس هذا الفصل (' + chTotal + ' سؤالًا)</option>';
-   if (chObj && chObj.lessons) {
-    chObj.lessons.forEach(function(ls) {
-     var cnt = ALL_QUESTIONS.filter(function(q) { return q.chKey === chVal && q.lessonId === ls.id; }).length;
-     if (cnt > 0) {
-      opts += '<option value="' + ls.id + '">' + esc(ls.title) + ' (' + cnt + ' سؤالًا)</option>';
-     }
-    });
-   }
-  }
-  lSel.innerHTML = opts;
+  });
+ }
+
+ function populateBuilderChapters() {
+  populateStudentTypeAndDifficulty();
+  initStudentScopeDefaults();
+  renderStudentScopeTree();
   updateBuilderSummary();
  }
 
+ function renderStudentScopeTree() {
+  var host = byId("stScopeTree");
+  if (!host) return;
+  var typeVal = byId("stTypeSelect") ? byId("stTypeSelect").value : "ALL";
+  var typedQs = ALL_QUESTIONS.filter(function(q) {
+   return matchesStudentTypeFilter(q, typeVal) && matchesStudentDiffFilter(q);
+  });
+
+  var chCounts = {}, lsCounts = {}, ptCounts = {};
+  typedQs.forEach(function(q) {
+   chCounts[q.chKey] = (chCounts[q.chKey] || 0) + 1;
+   lsCounts[q.lessonId] = (lsCounts[q.lessonId] || 0) + 1;
+   var pid = getStudentQPartId(q);
+   ptCounts[pid] = (ptCounts[pid] || 0) + 1;
+  });
+
+  var html = "";
+  CURRICULUM.forEach(function(ch) {
+   var chTotalAll = ALL_QUESTIONS.filter(function(q) { return q.chKey === ch.key; }).length;
+   if (chTotalAll === 0) return;
+   var chAvail = chCounts[ch.key] || 0;
+   var chParts = [];
+   (ch.lessons || []).forEach(function(ls) {
+    getPartsForLesson(ls.id).forEach(function(pt) { chParts.push(pt.id); });
+   });
+   var selInCh = chParts.filter(function(pid) { return !!ST_SELECTED_PARTS[pid]; }).length;
+   var allChChecked = chParts.length > 0 && selInCh === chParts.length;
+   var isChExp = !!ST_EXPANDED_CH[ch.key];
+
+   var lessonsHtml = "";
+   if (isChExp) {
+    lessonsHtml = '<div class="st-lessons-wrap">';
+    (ch.lessons || []).forEach(function(ls) {
+     var lsTotalAll = ALL_QUESTIONS.filter(function(q) { return q.lessonId === ls.id; }).length;
+     if (lsTotalAll === 0) return;
+     var lsAvail = lsCounts[ls.id] || 0;
+     var parts = getPartsForLesson(ls.id);
+     var selInLs = parts.filter(function(pt) { return !!ST_SELECTED_PARTS[pt.id]; }).length;
+     var allLsChecked = parts.length > 0 && selInLs === parts.length;
+     var isLsExp = !!ST_EXPANDED_LS[ls.id];
+
+     var partsHtml = "";
+     if (isLsExp && parts.length > 0) {
+      partsHtml = '<div class="st-parts-wrap">';
+      parts.forEach(function(pt) {
+       var ptAvail = ptCounts[pt.id] || 0;
+       var checked = !!ST_SELECTED_PARTS[pt.id];
+       partsHtml += '<label class="st-part-item">' +
+        '<input type="checkbox" class="st-pt-chk" data-ch="' + ch.key + '" data-ls="' + ls.id + '" data-pt="' + pt.id + '"' + (checked ? ' checked' : '') + ' />' +
+        '<span class="pt-lbl">' + esc(pt.title) + '</span>' +
+        '<span class="st-cnt-pill">' + ptAvail + '</span>' +
+        '</label>';
+      });
+      partsHtml += '</div>';
+     }
+
+     lessonsHtml += '<div class="st-ls-box">' +
+      '<div class="st-ls-head">' +
+      '<label>' +
+      '<input type="checkbox" class="st-ls-chk" data-ch="' + ch.key + '" data-ls="' + ls.id + '"' + (allLsChecked ? ' checked' : '') + ' />' +
+      '<span>' + esc(ls.title) + '</span>' +
+      '</label>' +
+      '<span class="st-cnt-pill">' + lsAvail + '</span>' +
+      '<button type="button" class="st-exp-btn" data-st-exp-ls="' + ls.id + '" title="عرض أجزاء الدرس">' + (isLsExp ? '▴ الأجزاء' : '▾ الأجزاء (' + parts.length + ')') + '</button>' +
+      '</div>' +
+      partsHtml +
+      '</div>';
+    });
+    lessonsHtml += '</div>';
+   }
+
+   html += '<div class="st-ch-box' + (selInCh > 0 ? ' has-sel' : '') + '">' +
+    '<div class="st-ch-head">' +
+    '<label>' +
+    '<input type="checkbox" class="st-ch-chk" data-ch="' + ch.key + '"' + (allChChecked ? ' checked' : '') + ' />' +
+    '<span>' + esc(ch.short) + '</span>' +
+    '</label>' +
+    '<span class="st-cnt-pill ch-pill">' + chAvail + ' سؤال</span>' +
+    '<button type="button" class="st-exp-btn" data-st-exp-ch="' + ch.key + '">' + (isChExp ? '▴ إخفاء الدروس' : '▾ الدروس (' + (ch.lessons ? ch.lessons.length : 0) + ')') + '</button>' +
+    '</div>' +
+    lessonsHtml +
+    '</div>';
+  });
+  host.innerHTML = html;
+
+  CURRICULUM.forEach(function(ch) {
+   var chBox = host.querySelector('input.st-ch-chk[data-ch="' + ch.key + '"]');
+   var chParts = [];
+   (ch.lessons || []).forEach(function(ls) {
+    var parts = getPartsForLesson(ls.id);
+    var lsSel = 0;
+    parts.forEach(function(pt) {
+     chParts.push(pt.id);
+     if (ST_SELECTED_PARTS[pt.id]) lsSel++;
+    });
+    var lsBox = host.querySelector('input.st-ls-chk[data-ls="' + ls.id + '"]');
+    if (lsBox) {
+     lsBox.checked = parts.length > 0 && lsSel === parts.length;
+     lsBox.indeterminate = lsSel > 0 && lsSel < parts.length;
+    }
+   });
+   if (chBox) {
+    var chSel = chParts.filter(function(pid) { return !!ST_SELECTED_PARTS[pid]; }).length;
+    chBox.checked = chParts.length > 0 && chSel === chParts.length;
+    chBox.indeterminate = chSel > 0 && chSel < chParts.length;
+   }
+  });
+ }
+
+ function toggleStudentChapterScope(chKey, checked) {
+  var chObj = null;
+  for (var i = 0; i < CURRICULUM.length; i++) {
+   if (CURRICULUM[i].key === chKey) { chObj = CURRICULUM[i]; break; }
+  }
+  if (!chObj) return;
+  (chObj.lessons || []).forEach(function(ls) {
+   getPartsForLesson(ls.id).forEach(function(pt) {
+    if (checked) ST_SELECTED_PARTS[pt.id] = true;
+    else delete ST_SELECTED_PARTS[pt.id];
+   });
+  });
+  if (checked) ST_EXPANDED_CH[chKey] = true;
+  renderStudentScopeTree();
+  updateBuilderSummary();
+ }
+
+ function toggleStudentLessonScope(lessonId, checked) {
+  getPartsForLesson(lessonId).forEach(function(pt) {
+   if (checked) ST_SELECTED_PARTS[pt.id] = true;
+   else delete ST_SELECTED_PARTS[pt.id];
+  });
+  renderStudentScopeTree();
+  updateBuilderSummary();
+ }
+
+ function toggleStudentPartScope(partId, checked) {
+  if (checked) ST_SELECTED_PARTS[partId] = true;
+  else delete ST_SELECTED_PARTS[partId];
+  renderStudentScopeTree();
+  updateBuilderSummary();
+ }
+
+ function setAllStudentScope(val) {
+  ST_SELECTED_PARTS = {};
+  if (val) {
+   CURRICULUM.forEach(function(ch) {
+    (ch.lessons || []).forEach(function(ls) {
+     getPartsForLesson(ls.id).forEach(function(pt) {
+      ST_SELECTED_PARTS[pt.id] = true;
+     });
+    });
+   });
+  }
+  renderStudentScopeTree();
+  updateBuilderSummary();
+ }
+
+ function setAllStudentExpand(val) {
+  ST_EXPANDED_CH = {};
+  ST_EXPANDED_LS = {};
+  if (val) {
+   CURRICULUM.forEach(function(ch) {
+    ST_EXPANDED_CH[ch.key] = true;
+    (ch.lessons || []).forEach(function(ls) { ST_EXPANDED_LS[ls.id] = true; });
+   });
+  }
+  renderStudentScopeTree();
+ }
+
  function getScopedPool() {
-  var chVal = byId("stChSelect").value;
-  var lsVal = byId("stLessonSelect").value;
-  var typeVal = byId("stTypeSelect").value;
+  var typeVal = byId("stTypeSelect") ? byId("stTypeSelect").value : "ALL";
   return ALL_QUESTIONS.filter(function(q) {
-   if (chVal !== "ALL" && q.chKey !== chVal) return false;
-   if (lsVal !== "ALL" && q.lessonId !== lsVal) return false;
-   if (typeVal === "MCQ" && !isMcq(q)) return false;
-   if (typeVal === "ESSAY" && isMcq(q)) return false;
+   var pid = getStudentQPartId(q);
+   if (!ST_SELECTED_PARTS[pid]) return false;
+   if (!matchesStudentTypeFilter(q, typeVal)) return false;
+   if (!matchesStudentDiffFilter(q)) return false;
    return true;
   });
  }
@@ -1237,6 +1678,22 @@ body.gate-locked #accessGate { display: flex; }
   var wrongInScope = pool.filter(function(q) { return WRONG_IDS.indexOf(q.id) !== -1; }).length;
   var wrongAll = WRONG_IDS.length;
 
+  var selChs = 0, selLss = 0, selPts = 0;
+  CURRICULUM.forEach(function(ch) {
+   var chHas = false;
+   (ch.lessons || []).forEach(function(ls) {
+    var lsHas = false;
+    getPartsForLesson(ls.id).forEach(function(pt) {
+     if (ST_SELECTED_PARTS[pt.id]) { selPts++; lsHas = true; chHas = true; }
+    });
+    if (lsHas) selLss++;
+   });
+   if (chHas) selChs++;
+  });
+  if (byId("stScopeSelectedSummary")) {
+   byId("stScopeSelectedSummary").textContent = "المحدد: " + selChs + " فصل | " + selLss + " درس | " + selPts + " جزء";
+  }
+
   byId("stPoolAvail").textContent = pool.length;
   byId("stPoolUnseen").textContent = unseenCnt;
   byId("stPoolWrongScope").textContent = wrongInScope;
@@ -1251,17 +1708,35 @@ body.gate-locked #accessGate { display: flex; }
   byId("btnClearWrongBank").style.display = wrongAll > 0 ? "inline-flex" : "none";
 
   var cntInp = byId("stCountInp");
-  if (pool.length > 0) {
-   cntInp.max = pool.length + (byId("stWrongScope").value === "all" ? wrongAll : 0);
-   if (parseInt(cntInp.value || "0", 10) > parseInt(cntInp.max, 10)) {
-    cntInp.value = Math.max(1, pool.length);
+  var reqCnt = parseInt(cntInp ? (cntInp.value || "0") : "20", 10);
+  var warnEl = byId("stInsufficientWarn");
+  if (warnEl) {
+   if (selPts === 0) {
+    warnEl.textContent = "⚠️ لم يتم تحديد أي فصل أو درس أو جزء بعد! يرجى تحديد موضوع واحد على الأقل من الأعلى.";
+    warnEl.classList.add("show");
+   } else if (pool.length === 0) {
+    warnEl.textContent = "⚠️ لا توجد أسئلة متاحة حاليًا تطابق الأجزاء والنوع المختار — يرجى توسيع الاختيار أو تغيير نوع الأسئلة.";
+    warnEl.classList.add("show");
+   } else if (reqCnt > pool.length) {
+    warnEl.textContent = "⚠️ عدد الأسئلة المطلوب (" + reqCnt + ") أكبر من عدد الأسئلة المتاحة في الأجزاء المحددة (" + pool.length + " سؤالًا فقط). يمكنك تقليل العدد أو إضافة دروس/أجزاء أخرى، أو البدء بالمتاح (" + pool.length + " سؤالًا).";
+    warnEl.classList.add("show");
+   } else {
+    warnEl.textContent = "";
+    warnEl.classList.remove("show");
    }
+  }
+  if (cntInp && pool.length > 0) {
+   cntInp.max = Math.max(pool.length, 500);
   }
  }
 
  function startExamSession(questionList, wrongOriginMap, minutes, runLabel) {
   stopTimer();
-  EXAM_QUESTIONS = questionList;
+  var deduped = [], seenQ = {};
+  (questionList || []).forEach(function(q) {
+   if (q && q.id && !seenQ[q.id]) { seenQ[q.id] = true; deduped.push(q); }
+  });
+  EXAM_QUESTIONS = deduped;
   EXAM_WRONG_ORIGIN = wrongOriginMap || {};
   ANSWERS = {};
   SUBMITTED = false;
@@ -1270,7 +1745,7 @@ body.gate-locked #accessGate { display: flex; }
   TIMER_SEC = 0;
   COUNTDOWN_REM = (minutes && minutes > 0) ? (minutes * 60) : 0;
 
-  if (EXAM_QUESTIONS.length > 250) {
+  if (EXAM_QUESTIONS.length > 250 && LAST_EXAM_MODE !== "booklet") {
    for (var ci0 = 0; ci0 < CURRICULUM.length; ci0++) {
     if (EXAM_QUESTIONS.some(function(q) { return q.chKey === CURRICULUM[ci0].key; })) {
      ACTIVE_CH = CURRICULUM[ci0].key;
@@ -1305,14 +1780,13 @@ body.gate-locked #accessGate { display: flex; }
   var avoidSeen = !!byId("stAvoidSeen").checked;
   var typeVal = byId("stTypeSelect").value;
 
-  // تحضير قائمة الأخطاء المطلوب تضمينها إن وُجدت
   var wrongCandidates = [];
   if (includeWrong && WRONG_IDS.length > 0) {
    if (wrongScopeMode === "all") {
     wrongCandidates = ALL_QUESTIONS.filter(function(q) {
      if (WRONG_IDS.indexOf(q.id) === -1) return false;
-     if (typeVal === "MCQ" && !isMcq(q)) return false;
-     if (typeVal === "ESSAY" && isMcq(q)) return false;
+     if (!matchesStudentTypeFilter(q, typeVal)) return false;
+     if (!matchesStudentDiffFilter(q)) return false;
      return true;
     });
    } else {
@@ -1321,34 +1795,44 @@ body.gate-locked #accessGate { display: flex; }
   }
 
   if (!pool.length && !wrongCandidates.length) {
-   alert("⚠️ لا توجد أسئلة متاحة في النطاق والنوع المحدد حاليًا! يرجى توسيع الاختيار.");
+   alert("⚠️ لا توجد أسئلة متاحة في الأجزاء والنوع المحدد حاليًا! يرجى تحديد فصول أو دروس أو أجزاء تحتوي على أسئلة.");
    return;
   }
 
   var reqCnt = parseInt(byId("stCountInp").value || "20", 10);
   if (isNaN(reqCnt) || reqCnt < 1) reqCnt = 10;
 
+  var totalPossible = pool.length;
+  if (wrongScopeMode === "all") {
+   var poolIdSet = {};
+   pool.forEach(function(q) { poolIdSet[q.id] = true; });
+   wrongCandidates.forEach(function(wq) { if (!poolIdSet[wq.id]) totalPossible++; });
+  }
+  if (reqCnt > totalPossible && !isQuickShuffle) {
+   if (!confirm("⚠️ عدد الأسئلة المطلوب (" + reqCnt + ") أكبر من المتاح في اختيارك الحالي (" + totalPossible + " سؤالًا فقط).\nهل تريد المتابعة وإنشاء الامتحان بـ " + totalPossible + " سؤالًا؟")) {
+    return;
+   }
+  }
+
   var selected = [];
   var pickedMap = {};
   var wrongOriginMap = {};
 
-  // 1) إضافة أسئلة الأخطاء السابقة أولًا (مُختارة عشوائيًا)
   var shuffledWrong = shuffleArray(wrongCandidates);
   for (var wi = 0; wi < shuffledWrong.length && selected.length < reqCnt; wi++) {
    var wq = shuffledWrong[wi];
+   if (pickedMap[wq.id]) continue;
    selected.push(wq);
    pickedMap[wq.id] = true;
    wrongOriginMap[wq.id] = true;
   }
 
-  // 2) استكمال باقي عدد الأسئلة من النطاق المحدد (الأولوية لغير الممتحَن فيه)
   var remPool = pool.filter(function(q) { return !pickedMap[q.id]; });
   var cycleReset = false;
   if (avoidSeen && remPool.length > 0) {
    var unseen = remPool.filter(function(q) { return SEEN_IDS.indexOf(q.id) === -1; });
    var seen = remPool.filter(function(q) { return SEEN_IDS.indexOf(q.id) !== -1; });
    if (unseen.length === 0) {
-    // أكمل الطالب كل أسئلة هذا النطاق -> نبدأ دورة عشوائية جديدة لهذا النطاق
     var scopeIdMap = {};
     pool.forEach(function(q) { scopeIdMap[q.id] = true; });
     SEEN_IDS = SEEN_IDS.filter(function(id) { return !scopeIdMap[id]; });
@@ -1358,18 +1842,19 @@ body.gate-locked #accessGate { display: flex; }
    }
    var orderedPool = shuffleArray(unseen).concat(shuffleArray(seen));
    for (var pi = 0; pi < orderedPool.length && selected.length < reqCnt; pi++) {
+    if (pickedMap[orderedPool[pi].id]) continue;
     selected.push(orderedPool[pi]);
     pickedMap[orderedPool[pi].id] = true;
    }
   } else {
    var shPool = shuffleArray(remPool);
    for (var pi2 = 0; pi2 < shPool.length && selected.length < reqCnt; pi2++) {
+    if (pickedMap[shPool[pi2].id]) continue;
     selected.push(shPool[pi2]);
     pickedMap[shPool[pi2].id] = true;
    }
   }
 
-  // 3) تسجيل الأسئلة المختارة ضمن سجل الأسئلة التي تم الامتحان فيها
   selected.forEach(function(q) {
    if (SEEN_IDS.indexOf(q.id) === -1) SEEN_IDS.push(q.id);
   });
@@ -1418,7 +1903,7 @@ body.gate-locked #accessGate { display: flex; }
    '<div class="empty-exam-box">' +
    '<div style="font-size:26pt;margin-bottom:6px;">🎯</div>' +
    '<h3 style="margin:0 0 6px;color:#1b365d;">جاهز للبدء يا ' + esc(STUDENT_NAME || "بطل كتاب الظل") + '!</h3>' +
-   '<p style="margin:0 0 12px;color:#475569;font-size:10.8pt;">اختر من اللوحة بالأعلى <strong>الفصل والدرس وعدد الأسئلة ومدة الامتحان</strong> (ويمكنك تضمين أخطائك السابقة)، ثم اضغط <strong>«🚀 ابدأ الامتحان الآن»</strong>.</p>' +
+   '<p style="margin:0 0 12px;color:#475569;font-size:10.8pt;">اختر من اللوحة بالأعلى <strong>الفصول والدروس وأجزاء المنهج وعدد الأسئلة ومدة الامتحان</strong> (ويمكنك تضمين أخطائك السابقة)، ثم اضغط <strong>«🚀 ابدأ الامتحان الآن»</strong>.</p>' +
    '<button type="button" class="btn btn-teal" id="btnQuickStartDefault">🚀 بدء امتحان سريع الآن (20 سؤالًا — 30 دقيقة)</button>' +
    '</div>';
  }
@@ -1521,7 +2006,7 @@ body.gate-locked #accessGate { display: flex; }
   }
 
   if (CFG.isBooklet) {
-   // إذا كان الملف بوكليت مخصصًا من المعلم يبدأ فورًا بكامل أسئلة البوكليت مع إبقاء لوحة التخصيص متاحة من الأعلى
+   LAST_EXAM_MODE = "booklet";
    byId("stCountInp").value = ALL_QUESTIONS.length;
    startExamSession(ALL_QUESTIONS.slice(), {}, CFG.minutes || 60, "🔓 أهلاً بك يا " + name + " — بدأ امتحان البوكليت (" + ALL_QUESTIONS.length + " سؤالًا)!");
   } else {
@@ -1629,6 +2114,44 @@ body.gate-locked #accessGate { display: flex; }
   }
   var html = "";
   var num = 0;
+
+  if (LAST_EXAM_MODE === "booklet" && CFG.bookletStructure && CFG.bookletStructure.length > 0 && ACTIVE_CH === "ALL") {
+   var qById = {};
+   list.forEach(function(q) { qById[q.id] = q; });
+   var shownIds = {};
+   CFG.bookletStructure.forEach(function(mq, mIdx) {
+    var mqQsCount = 0, mqMarks = 0;
+    (mq.subItems || []).forEach(function(si) {
+     var validIds = (si.questionIds || []).filter(function(id) { return !!qById[id]; });
+     mqQsCount += validIds.length;
+     mqMarks += validIds.length * (Number(si.marksPerQ) || 1);
+    });
+    if (mqQsCount === 0) return;
+    html += '<section class="chapter-wrapper"><div class="st-bk-mq-banner">' +
+     '<div><strong>' + esc(mq.title || ("السؤال " + (mIdx + 1))) + '</strong>' +
+     (mq.instructions ? ('<div style="font-size:9.2pt;color:#e2e8f0;font-weight:600;">' + esc(mq.instructions) + '</div>') : '') +
+     '</div>' +
+     '<span style="background:rgba(255,255,255,0.2);padding:2px 11px;border-radius:14px;font-size:9.4pt;font-weight:800;">' + mqQsCount + ' سؤال — ' + (Math.round(mqMarks * 100) / 100) + ' درجة</span>' +
+     '</div>';
+    (mq.subItems || []).forEach(function(si) {
+     var validQs = (si.questionIds || []).map(function(id) { return qById[id]; }).filter(Boolean);
+     if (!validQs.length) return;
+     var siMarks = Math.round(validQs.length * (Number(si.marksPerQ) || 1) * 100) / 100;
+     html += '<div class="st-bk-sub-banner"><span>(' + esc(si.label || "أ") + ') ' + esc(si.title || si.qtype || "") + '</span><span>' + validQs.length + ' فقرة • ' + siMarks + ' درجة</span></div>';
+     validQs.forEach(function(q) {
+      shownIds[q.id] = true;
+      num++;
+      html += buildStudentQuestionCard(q, num);
+     });
+    });
+    html += '</section>';
+   });
+   list.forEach(function(q) {
+    if (!shownIds[q.id]) { num++; html += buildStudentQuestionCard(q, num); }
+   });
+   host.innerHTML = html;
+   return;
+  }
 
   CURRICULUM.forEach(function(ch) {
    var chQs = list.filter(function(q) { return q.chKey === ch.key; });
@@ -1949,10 +2472,21 @@ body.gate-locked #accessGate { display: flex; }
    b.style.display = (b.style.display === "none") ? "block" : "none";
   });
 
-  byId("stChSelect").addEventListener("change", populateBuilderLessons);
-  byId("stLessonSelect").addEventListener("change", updateBuilderSummary);
-  byId("stTypeSelect").addEventListener("change", updateBuilderSummary);
+  byId("stTypeSelect").addEventListener("change", function() { renderStudentScopeTree(); updateBuilderSummary(); });
+  if (byId("stDifficultySelect")) byId("stDifficultySelect").addEventListener("change", function() { renderStudentScopeTree(); updateBuilderSummary(); });
+  if (byId("stCountInp")) byId("stCountInp").addEventListener("input", updateBuilderSummary);
   byId("stWrongScope").addEventListener("change", updateBuilderSummary);
+  if (byId("btnStScopeAll")) byId("btnStScopeAll").addEventListener("click", function() { setAllStudentScope(true); });
+  if (byId("btnStScopeNone")) byId("btnStScopeNone").addEventListener("click", function() { setAllStudentScope(false); });
+  if (byId("btnStExpandAll")) byId("btnStExpandAll").addEventListener("click", function() { setAllStudentExpand(true); });
+  if (byId("btnStCollapseAll")) byId("btnStCollapseAll").addEventListener("click", function() { setAllStudentExpand(false); });
+  document.addEventListener("change", function(e) {
+   var t = e.target;
+   if (!t || !t.classList) return;
+   if (t.classList.contains("st-ch-chk")) { toggleStudentChapterScope(t.getAttribute("data-ch"), !!t.checked); }
+   else if (t.classList.contains("st-ls-chk")) { toggleStudentLessonScope(t.getAttribute("data-ls"), !!t.checked); }
+   else if (t.classList.contains("st-pt-chk")) { toggleStudentPartScope(t.getAttribute("data-pt"), !!t.checked); }
+  });
   byId("stDurationSelect").addEventListener("change", function() {
    byId("stCustomMinWrap").style.display = (byId("stDurationSelect").value === "CUSTOM") ? "block" : "none";
   });
@@ -1976,6 +2510,22 @@ body.gate-locked #accessGate { display: flex; }
   byId("imgLightbox").addEventListener("click", function() { byId("imgLightbox").classList.remove("open"); });
 
   document.addEventListener("click", function(e) {
+   // Scope Tree expand/collapse buttons
+   var expChBtn = e.target.closest ? e.target.closest("[data-st-exp-ch]") : null;
+   if (expChBtn) {
+    var ck = expChBtn.getAttribute("data-st-exp-ch");
+    ST_EXPANDED_CH[ck] = !ST_EXPANDED_CH[ck];
+    renderStudentScopeTree();
+    return;
+   }
+   var expLsBtn = e.target.closest ? e.target.closest("[data-st-exp-ls]") : null;
+   if (expLsBtn) {
+    var lk = expLsBtn.getAttribute("data-st-exp-ls");
+    ST_EXPANDED_LS[lk] = !ST_EXPANDED_LS[lk];
+    renderStudentScopeTree();
+    return;
+   }
+
    // Quick question count chips
    var chip = e.target.closest ? e.target.closest("[data-qcnt]") : null;
    if (chip) {
@@ -1985,6 +2535,7 @@ body.gate-locked #accessGate { display: flex; }
     var allChips = document.querySelectorAll("#stCountChips .q-chip");
     for (var ci = 0; ci < allChips.length; ci++) allChips[ci].classList.remove("active");
     chip.classList.add("active");
+    updateBuilderSummary();
     return;
    }
 
